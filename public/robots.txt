@@ -1,11 +1,8 @@
-# Domain: joelabraham.dev. If the production domain changes, update this
+# Domain: secureyour.tech. If the production domain changes, update this
 # file + public/sitemap.xml + the canonical/og:url/og:image/twitter:image
 # tags in index.html.
 
 User-agent: *
 Allow: /
 
-# The chat proxy only serves POST and is rate-limited; still, no reason to crawl it.
-Disallow: /api/
-
-Sitemap: https://joelabraham.dev/sitemap.xml
+Sitemap: https://secureyour.tech/sitemap.xml
