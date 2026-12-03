@@ -9,6 +9,7 @@ const OWNER_LABEL: Record<ProcessStep["owner"], string> = {
   me: "Mine to decide",
   agent: "Agent",
   automated: "Automated",
+  repository: "Repository rules",
 };
 
 /**

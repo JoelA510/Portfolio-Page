@@ -35,7 +35,7 @@ export type ProcessStep = {
   title: string;
   description: string;
   /** Who acts at this step. */
-  owner: "me" | "agent" | "automated";
+  owner: "me" | "agent" | "automated" | "repository";
 };
 
 export type ProcessRule = {
@@ -56,7 +56,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   { title: "Build", description: "An agent writes the code under written rules.", owner: "agent" },
   { title: "Gates", description: "Types, lint, tests, build.", owner: "automated" },
   { title: "Review", description: "Adversarial, and separate from the author.", owner: "agent" },
-  { title: "Merge", description: "I approve once every check is green.", owner: "me" },
+  { title: "Merge", description: "Follow the repository’s review and merge rules.", owner: "repository" },
 ];
 
 export const PROCESS_RULES: ProcessRule[] = [
@@ -101,7 +101,7 @@ export const PORTFOLIO = {
   github: "https://github.com/JoelA510",
   linkedin: "https://linkedin.com/in/joel-abraham-cv",
   /** Shown in the footer. Change it when the content is next revised. */
-  contentUpdated: "November 2026",
+  contentUpdated: "December 2026",
   // "How I work" — three commitments.
   traits: [
     {
@@ -126,18 +126,18 @@ export const PROJECTS: Project[] = [
   {
     id: "formwaypoint",
     title: "FormWaypoint",
-    tagline: "Commercial invoice to carrier SLI, entirely on your own machine",
+    tagline: "Export-document preparation for international freight",
     summary:
-      "Turns a commercial invoice and packing list into a completed carrier form without the shipment ever leaving the machine. It checks every figure against the totals printed on the document, and leaves a value blank before it will guess one.",
+      "Prepares carrier shipping documents from invoice and packing-list information. Checks document totals and classification fields for review.",
     description:
-      "Turns a combined commercial invoice and packing list into a completed carrier Shipper's Letter of Instruction without the shipment ever leaving the machine: the CIPL is parsed locally, the carrier's real blank form is filled locally, and there is no backend to send anything to. Three CIPL formats and two carrier adapters (Nippon Express, CEVA) ship today; FedEx and UPS get keying sheets ordered the way Ship Manager and WorldShip prompt, because a mismatched import map fails silently. Every Schedule B number is validated against the Census Bureau AES concordance, and every quantity, weight, and value has to sum back to the totals printed on the source before a form is generated. It also classifies lithium batteries for air and prepares a Shipper's Declaration for Dangerous Goods for a qualified person to check and sign; that output is marked unverified until someone does. What it refuses to do is the design: it never assigns EAR99 because no ECCN appeared, never converts an HTSUS number into a Schedule B number, and never treats a blank field as zero. Over a thousand tests hold that line, and the suites that replay six real shipments take their expected values from the SLIs a person filed by hand; it also ships as a Windows desktop app, published as a portable executable and an installer, where the desktop shell refreshes the Census dataset a browser is not allowed to fetch.",
+      "FormWaypoint supports preparing a Shipper’s Letter of Instruction and reviewing document totals, classifications and missing fields. The carrier output is left unsigned for a qualified person to review.",
     tech: [
       { name: "React 19", description: "Review and output UI" },
       { name: "TypeScript", description: "Strict types across the domain layer, no escape hatches" },
       { name: "Vite 8", description: "Build + dev server" },
       { name: "pdfjs-dist", description: "Position-aware CIPL text extraction, no OCR" },
-      { name: "pdf-lib", description: "Fills the carrier's real blank form, unsigned" },
-      { name: "IndexedDB", description: "The only store; nothing is uploaded" },
+      { name: "pdf-lib", description: "PDF output preparation" },
+      { name: "IndexedDB", description: "Browser storage" },
       { name: "Tauri 2", description: "Windows desktop shell + Census dataset refresh" },
     ],
     aiStack: [
@@ -147,10 +147,10 @@ export const PROJECTS: Project[] = [
       { name: "AGENTS.md", description: "Always-on operating and project rules every coding agent reads first" },
       { name: "Agent Skills", description: "Named workflows for planning, root-causing, review, and pre-PR checks" },
       { name: "CI on every PR", description: "Typecheck, lint, tests, and build, plus the desktop shell's own checks on Windows" },
-      { name: "Vitest", description: "1,000+ test regression suite gating every change" },
+      { name: "Vitest", description: "Regression tests for document preparation" },
     ],
     remediation:
-      "AI works against always-on rules that forbid inferring any compliance value → the suite replays six real shipments against the SLIs filed for them → a failure is read as a rule violation, not a test to relax → one check command (typecheck, lint, tests, build) is the single gate, run identically in CI and by me before merge.",
+      "Document rules and regression tests check how missing fields, mismatched totals and classifications are handled.",
     architecture: [
       [{ label: "Invoice and packing list", note: "PDF or workbook" }],
       [{ label: "Format registry", note: "Detects the layout, picks its parser" }],
@@ -185,7 +185,7 @@ export const PROJECTS: Project[] = [
       { name: "Vitest + Playwright BDD", description: "Behavioral specs that gate AI output" },
     ],
     remediation:
-      "A plan is agreed before any change to the solver → the agent builds against it → the season regression set and six required checks run → an adversarial review → I approve the merge.",
+      "Scheduling changes go through automated checks and review before merge.",
     architecture: [
       [{ label: "Registration export" }],
       [{ label: "Import validation", note: "Keeps allowlisted columns only" }],

@@ -98,12 +98,13 @@ describe("App", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: new RegExp(CYBERSECURITY.heroTitle.slice(0, 20)) }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/ISC2 Certified in Cybersecurity/i)).toBeInTheDocument();
     for (const entry of CYBERSECURITY.entries) {
-      expect(
-        screen.getByRole("heading", { level: 3, name: entry.role }),
-      ).toBeInTheDocument();
+      const article = document.getElementById(entry.id);
+      expect(article).toHaveRole("article");
+      expect(within(article!).getByRole("heading", { level: 3, name: entry.role })).toBeInTheDocument();
     }
+    await user.click(getTabButton("Logistics"));
+    expect(screen.getByText(/Lithium Cells & Batteries/)).toBeInTheDocument();
   });
 
   it("navigates from a Home hub card into its domain tab", async () => {
